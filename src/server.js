@@ -1,20 +1,22 @@
 require("dotenv").config();
-
 const express = require("express");
 const path = require("path");
+const cors = require("cors");
 const connectDB = require("./utils/db");
 const session = require("express-session");
 const helmet = require("helmet");
 
 const { RedisStore } = require("connect-redis");
 const redisClient = require("./utils/redis");
-
 const { allowRoles } = require("./middlewares/authMiddleware");
 const registerRoutes = require("./routes/registerRoute.js");
+
 const authRoutes = require("./routes/authRoute.js");
 const enquiryRoutes = require("./routes/enquiryRoute.js");
 const changePasswordRoute = require("./routes/forgotPasswordRoute.js");
 const coursesRoutes = require("./routes/coursesRoutes.js");
+const usersData = require('./routes/users.routes.js');
+const adminUsersRoutes = require('./routes/adminUsers.route.js');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,15 +32,18 @@ async function ensureRedisConnected() {
       throw error;
     });
   }
-
   await redisConnectionPromise;
 }
+
 const redisStore = new RedisStore({
   client: redisClient,
   prefix: "edunest:sessions:",
   ttl: 60 * 60 * 24 * 3,
 });
-
+app.use(cors({
+    origin: "https://www.edunest.dev",
+    credentials: true
+}));
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -71,12 +76,7 @@ app.set("trust proxy", 1);
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.json());
-app.use(
-  express.urlencoded({
-    extended: true,
-    limit: "15kb",
-  }),
-);
+app.use(express.urlencoded({extended: true,limit: "15kb"}));
 
 app.use(async (req, res, next) => {
   try {
@@ -106,13 +106,17 @@ app.use(
     },
   }),
 );
-
 app.use("/api/v1", registerRoutes);
 app.use("/api/v1", authRoutes);
 app.use("/api/v1", changePasswordRoute);
 app.use("/", enquiryRoutes);
 app.use("/api/courses", coursesRoutes);
+app.use("/api/v1", usersData);
+app.use("/api/v1", adminUsersRoutes);
 
+app.get("/admin/users", allowRoles("admin"), (req, res) => {
+    res.sendFile(path.join(__dirname, "views", "adminUsers.html"));
+});
 app.get("/admin/dashboard", allowRoles("admin"), (req, res) => {
   res.sendFile(path.join(__dirname, "views", "admin.html"));
 });
@@ -160,6 +164,7 @@ app.get(["/signup", "/signup.html"], (req, res) => {
 app.use((req, res) => {
   res.status(404).send("<h1>HTTP ERROR 404</h1>");
 });
+
 module.exports = app;
 
 if (require.main === module) {

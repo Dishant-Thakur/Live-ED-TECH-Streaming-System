@@ -16,19 +16,16 @@ function form_validation() {
 
     if (name === "" || number === "" || email === "" ||course === "" || timing === "" || mode === "" || qualification === "" || status === ""){
       e.preventDefault();
-      alert("All fields are mandatory");
       return;
     }
 
     if (!emailPattern.test(email)) {
       e.preventDefault();
-      alert("Please enter a valid email");
       return;
     }
 
     if (!phonePattern.test(number)) {
       e.preventDefault();
-      alert("Please enter a valid 10-digit phone number");
       return;
     }
     alert('Form submitted sucessfully');

@@ -24,4 +24,5 @@ router.get("/auth/me",authorizeMiddleware,(req, res) => {
         });
     }
 );
+
 module.exports = router;

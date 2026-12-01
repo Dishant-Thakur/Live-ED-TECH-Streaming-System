@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Course | Edunest Admin</title>
+
+    <link rel="stylesheet" href="/CSS/courses.css">
+</head>
+
+<body>
+
+    <main class="page-container">
+
+        <!-- Header -->
+        <header class="page-header">
+            <div>
+                <span class="eyebrow">EDUNEST ADMINISTRATION</span>
+                <h1>Create New Course</h1>
+                <p>Add a new learning experience to your platform.</p>
+            </div>
+
+            <a href="/admin/dashboard" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+        </header>
+
+        <!-- Main Form -->
+        <section class="form-card">
+
+            <div class="form-heading">
+                <div>
+                    <h2>Course Information</h2>
+                    <p>Enter all the necessary details below.</p>
+                </div>
+
+                <span class="draft-badge">
+                    <span class="status-dot"></span>
+                    Unpublished
+                </span>
+            </div>
+
+            <form id="courseForm">
+
+                <!-- Course Title -->
+                <div class="form-group">
+                    <label for="title">
+                        Course Title <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        placeholder="e.g. Complete Node.js Development"
+                        maxlength="120"
+                        required
+                    >
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label for="description">
+                        Course Description <span>*</span>
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="6"
+                        maxlength="2000"
+                        placeholder="Explain what students will learn in this course..."
+                        required
+                    ></textarea>
+
+                    <small>Maximum 2000 characters.</small>
+                </div>
+
+                <!-- Thumbnail -->
+                <div class="form-group">
+                    <label for="thumbnail">
+                        Course Thumbnail URL <span>*</span>
+                    </label>
+
+                    <input
+                        type="url"
+                        id="thumbnail"
+                        name="thumbnail"
+                        placeholder="https://example.com/course-image.jpg"
+                        required
+                    >
+
+                    <small>
+                        Enter a publicly accessible HTTPS image URL.
+                    </small>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="preview-section">
+                    <div class="preview-heading">
+                        <h3>Thumbnail Preview</h3>
+                        <span id="previewStatus">No image selected</span>
+                    </div>
+
+                    <div class="preview-box">
+                        <img
+                            id="thumbnailPreview"
+                            alt="Course thumbnail preview"
+                        >
+
+                        <div id="previewPlaceholder">
+                            <span class="image-icon">▧</span>
+                            <p>Image preview will appear here</p>
+                        </div>
+                    </div>
+
+                    <p id="imageError" class="image-error"></p>
+                </div>
+
+                <!-- Pricing -->
+                <div class="section-divider"></div>
+
+                <div class="pricing-heading">
+                    <h2>Course Pricing</h2>
+                    <p>Set your course selling and original prices.</p>
+                </div>
+
+                <div class="pricing-grid">
+
+                    <div class="form-group">
+                        <label for="price">
+                            Selling Price (₹) <span>*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="price"
+                            name="price"
+                            min="0"
+                            step="0.01"
+                            placeholder="999"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="originalPrice">
+                            Original Price (₹) <span>*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            id="originalPrice"
+                            name="originalPrice"
+                            min="0"
+                            step="0.01"
+                            placeholder="1999"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <!-- Publishing Status -->
+                <div class="publishing-info">
+                    <div class="info-icon">i</div>
+
+                    <div>
+                        <h3>Course Publishing Status</h3>
+                        <p>
+                            Your course will be saved as unpublished.
+                            Students cannot see it until you publish it
+                            from the admin course management page.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Response Message -->
+                <div
+                    id="courseMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+
+                    <button
+                        type="reset"
+                        class="reset-btn"
+                        id="resetBtn"
+                    >
+                        Reset Form
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="submit-btn"
+                        id="createCourseBtn"
+                    >
+                        <span>Create Course</span>
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="page-footer">
+            © 2026 Edunest. Admin Course Management.
+        </footer>
+
+    </main>
+
+    <script src="/JS/courses.js"></script>
+
+</body>
+</html>

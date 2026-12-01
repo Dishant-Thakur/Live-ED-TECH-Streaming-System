@@ -12,15 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (innerWidth < 992) closeSidebar();
   }));
 
-  const themeButton = document.getElementById("themeToggle");
-  const applyTheme = dark => {
-    document.body.classList.toggle("dark-mode", dark);
-    themeButton.innerHTML = dark ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon-stars"></i>';
-    localStorage.setItem("edunest-admin-theme", dark ? "dark" : "light");
-  };
-  applyTheme(localStorage.getItem("edunest-admin-theme") === "dark");
-  themeButton?.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark-mode")));
-
   const search = document.getElementById("globalSearch");
   search?.addEventListener("input", () => {
     const term = search.value.trim().toLowerCase();
@@ -51,3 +42,44 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.key === "Escape") closeSidebar();
   });
 });
+
+async function getUsersData() {
+    const totalUsers = document.getElementById("total_users");
+    const totalCourses = document.getElementById("total_courses");
+    const tableHead = document.getElementById("tableHead");
+
+    try {
+        const response = await fetch("/api/v1/auth/getData", {
+            method: "GET",
+            credentials: "include",
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (data.success) {
+            totalUsers.textContent = data.count;
+            totalCourses.textContent = data.courses;
+            tableHead.innerHTML = "";
+
+data.information.forEach((user, index) => {
+    tableHead.innerHTML += `
+        <tr>
+            <td>${index + 1}</td>
+            <td><span class="table-person"><span class="person-avatar avatar-a">${user.name.slice(0, 2).toUpperCase()}</span>${user.name}</span></td>
+            <td>${user.phone}</td>
+            <td>
+                <span class="role-pill student">${user.role}</span>
+            </td>
+        </tr>
+    `;
+});
+}
+    } catch (error) {
+        console.error("Error fetching dashboard data:", error);
+    }
+}
+
+getUsersData();

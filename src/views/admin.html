@@ -21,13 +21,12 @@
     </div>
 
     <nav class="side-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="admin.html"><i class="bi bi-house-door-fill"></i><span>Dashboard</span></a>
-      <a class="nav-link" href="users.html"><i class="bi bi-people"></i><span>Users</span></a>
+      <a class="nav-link active" href="/admin/dashboard"><i class="bi bi-house-door-fill"></i><span>Dashboard</span></a>
+      <a class="nav-link" href="/admin/users"><i class="bi bi-people"></i><span>Users</span></a>
       <a class="nav-link" href="courses.html"><i class="bi bi-book"></i><span>Courses</span><i class="bi bi-chevron-right nav-chevron"></i></a>
       <a class="nav-link" href="live-classes.html"><i class="bi bi-camera-video"></i><span>Live Classes</span></a>
       <a class="nav-link" href="enrollments.html"><i class="bi bi-file-earmark-text"></i><span>Enrollments</span></a>
       <a class="nav-link" href="payments.html"><i class="bi bi-wallet2"></i><span>Payments</span></a>
-      <a class="nav-link" href="categories.html"><i class="bi bi-grid"></i><span>Categories</span></a>
       <a class="nav-link" href="faculty.html"><i class="bi bi-person-workspace"></i><span>Faculty</span></a>
       <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
     </nav>
@@ -66,21 +65,21 @@
       </section>
 
       <section class="stats-grid">
-        <a class="stat-card" href="users.html">
+        <a class="stat-card" href="/admin/users">
           <span class="stat-icon icon-blue"><i class="bi bi-people-fill"></i></span>
-          <div class="stat-content"><p>Total Users</p><h2>12,458</h2><span class="trend"><i class="bi bi-arrow-up-right"></i> +12.5%</span><span class="stat-link">View all users <i class="bi bi-arrow-right"></i></span></div>
+          <div class="stat-content"><p>Total Users</p><h2 id="total_users"></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span class="stat-link">View all users <i class="bi bi-arrow-right"></i></span></div>
         </a>
         <a class="stat-card" href="courses.html">
           <span class="stat-icon icon-purple"><i class="bi bi-mortarboard-fill"></i></span>
-          <div class="stat-content"><p>Total Courses</p><h2>235</h2><span class="trend"><i class="bi bi-arrow-up-right"></i> +8.3%</span><span class="stat-link">View all courses <i class="bi bi-arrow-right"></i></span></div>
+          <div class="stat-content"><p>Total Courses</p><h2 id="total_courses"></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span class="stat-link">View all courses <i class="bi bi-arrow-right"></i></span></div>
         </a>
         <a class="stat-card" href="enrollments.html">
           <span class="stat-icon icon-green"><i class="bi bi-cart-fill"></i></span>
-          <div class="stat-content"><p>Total Enrollments</p><h2>4,892</h2><span class="trend"><i class="bi bi-arrow-up-right"></i> +18.4%</span><span class="stat-link">View enrollments <i class="bi bi-arrow-right"></i></span></div>
+          <div class="stat-content"><p>Total Enrollments</p><h2></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span class="stat-link">View enrollments <i class="bi bi-arrow-right"></i></span></div>
         </a>
         <a class="stat-card" href="payments.html">
           <span class="stat-icon icon-orange"><i class="bi bi-currency-rupee"></i></span>
-          <div class="stat-content"><p>Total Revenue</p><h2>₹12,48,320</h2><span class="trend"><i class="bi bi-arrow-up-right"></i> +22.1%</span><span class="stat-link">View payments <i class="bi bi-arrow-right"></i></span></div>
+          <div class="stat-content"><p>Total Revenue</p><h2></h2><span class="trend"><i class="bi bi-arrow-up-right"></i></span><span class="stat-link">View payments <i class="bi bi-arrow-right"></i></span></div>
         </a>
       </section>
 
@@ -92,10 +91,6 @@
               <thead><tr><th>#</th><th>Student</th><th>Course</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
               <tbody>
                 <tr><td>1</td><td><span class="table-person"><span class="person-avatar avatar-a">AS</span>Aarav Sharma</span></td><td>Full Stack Web Development</td><td>₹4,999</td><td>Oct 31, 2026</td><td><span class="status-pill paid">Paid</span></td></tr>
-                <tr><td>2</td><td><span class="table-person"><span class="person-avatar avatar-b">PM</span>Priya Mehta</span></td><td>Data Science with Python</td><td>₹3,499</td><td>Oct 31, 2026</td><td><span class="status-pill paid">Paid</span></td></tr>
-                <tr><td>3</td><td><span class="table-person"><span class="person-avatar avatar-c">RV</span>Rohit Verma</span></td><td>Machine Learning A-Z</td><td>₹2,999</td><td>Oct 30, 2026</td><td><span class="status-pill paid">Paid</span></td></tr>
-                <tr><td>4</td><td><span class="table-person"><span class="person-avatar avatar-d">SK</span>Sneha Kapoor</span></td><td>Cyber Security Basics</td><td>₹1,999</td><td>Oct 30, 2026</td><td><span class="status-pill paid">Paid</span></td></tr>
-                <tr><td>5</td><td><span class="table-person"><span class="person-avatar avatar-e">KS</span>Karan Singh</span></td><td>React JS Complete Course</td><td>₹2,499</td><td>Oct 29, 2026</td><td><span class="status-pill paid">Paid</span></td></tr>
               </tbody>
             </table>
           </div>
@@ -103,15 +98,11 @@
         </article>
 
         <article class="panel table-panel">
-          <div class="panel-heading"><h3>Recent Users</h3><a href="users.html">View All</a></div>
+          <div class="panel-heading"><h3>Recent Users</h3><a href="/admin/users">View All</a></div>
           <div class="table-responsive">
             <table class="table dashboard-table align-middle mb-0 searchable-table">
-              <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td><span class="table-person"><span class="person-avatar avatar-b">RG</span>Riya Gupta</span></td><td>riya@example.com</td><td><span class="role-pill student">Student</span></td><td>Oct 31, 2026</td></tr>
-                <tr><td>2</td><td><span class="table-person"><span class="person-avatar avatar-c">AK</span>Amit Kumar</span></td><td>amit@example.com</td><td><span class="role-pill faculty">Faculty</span></td><td>Oct 30, 2026</td></tr>
-                <tr><td>3</td><td><span class="table-person"><span class="person-avatar avatar-d">NS</span>Neha Sharma</span></td><td>neha@example.com</td><td><span class="role-pill student">Student</span></td><td>Oct 30, 2026</td></tr>
-                <tr><td>4</td><td><span class="table-person"><span class="person-avatar avatar-a">VP</span>Vikram Patel</span></td><td>vikram@example.com</td><td><span class="role-pill student">Student</span></td><td>Oct 29, 2026</td></tr>
+              <thead><tr><th>S.No</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+              <tbody id="tableHead">
               </tbody>
             </table>
           </div>
@@ -141,6 +132,6 @@
 
 <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="dashboardToast" class="toast border-0" role="alert"><div class="d-flex"><div class="toast-body" id="toastMessage"></div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="admin.js"></script>
+<script src="/JS/admin.js"></script>
 </body>
 </html>

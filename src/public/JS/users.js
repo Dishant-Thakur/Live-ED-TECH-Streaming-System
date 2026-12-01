@@ -74,7 +74,6 @@ const coursePrev = document.getElementById("coursePrev");
 const courseNext = document.getElementById("courseNext");
 
 if (coursesSlider && coursePrev && courseNext) {
-
     function updateCourseButtons() {
 
         const maxScroll =
@@ -92,7 +91,6 @@ if (coursesSlider && coursePrev && courseNext) {
             left: coursesSlider.clientWidth * 0.8,
             behavior: "smooth"
         });
-
     });
 
     coursePrev.addEventListener("click", () => {
@@ -101,7 +99,6 @@ if (coursesSlider && coursePrev && courseNext) {
             left: -coursesSlider.clientWidth * 0.8,
             behavior: "smooth"
         });
-
     });
 
     coursesSlider.addEventListener("scroll", updateCourseButtons);
