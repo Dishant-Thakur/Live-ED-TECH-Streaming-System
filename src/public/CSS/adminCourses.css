@@ -1,0 +1,398 @@
+
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f7fb;
+    font-family: Arial, sans-serif;
+    color: #172033;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #101c36;
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0 0 45px 12px;
+}
+
+.brand span {
+    color: #65a5ff;
+}
+
+.sidebar-label {
+    color: #8491aa;
+    font-size: 11px;
+    letter-spacing: 1.3px;
+    margin: 0 12px 15px;
+}
+
+.sidebar-link {
+    display: block;
+    color: #b9c5dc;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.sidebar-link i {
+    margin-right: 10px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #20385f;
+    color: white;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e7eaf0;
+}
+
+.topbar h4 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.topbar p,
+.page-heading p,
+.section-heading p {
+    color: #8993a6;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e6efff;
+    color: #2563eb;
+}
+
+.page-heading {
+    margin: 30px 0 22px;
+}
+
+.page-heading h2 {
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card,
+.content-card {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 12px;
+}
+
+.stat-card {
+    padding: 22px;
+}
+
+.stat-card span {
+    font-size: 13px;
+    color: #8490a4;
+}
+
+.stat-card h3 {
+    margin-top: 10px;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.content-card {
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.section-heading h5 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #344054;
+}
+
+.form-control {
+    border-color: #dce2eb;
+    border-radius: 7px;
+    padding: 11px 13px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #3978e8;
+    box-shadow: 0 0 0 3px rgba(57, 120, 232, 0.1);
+}
+
+.thumbnail-preview {
+    width: 230px;
+    height: 130px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid #e5eaf1;
+}
+
+.thumbnail-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.discount-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #f4f8ff;
+    border: 1px solid #e2ebfc;
+    border-radius: 9px;
+}
+
+.discount-preview span,
+.publish-info p {
+    color: #7d899c;
+    font-size: 12px;
+}
+
+.discount-preview h3 {
+    color: #13865b;
+    font-size: 25px;
+    font-weight: 750;
+    margin: 7px 0 0;
+}
+
+.discount-preview h4 {
+    font-size: 21px;
+    font-weight: 750;
+    margin: 7px 0 0;
+}
+
+.publish-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px;
+    border: 1px solid #e9edf4;
+    border-radius: 9px;
+}
+
+.publish-info strong {
+    font-size: 14px;
+}
+
+.publish-info p {
+    margin: 5px 0 0;
+}
+
+.published-badge,
+.status-published {
+    background: #e7f8ef;
+    color: #12804b;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-unpublished {
+    background: #fff2e5;
+    color: #bd6b16;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn {
+    border-radius: 7px;
+    padding: 10px 17px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.table {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: #f7f9fc;
+    color: #78859a;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    padding: 14px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 15px 14px;
+    border-color: #edf0f5;
+}
+
+.course-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 190px;
+}
+
+.course-info img {
+    width: 58px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #edf1f7;
+}
+
+.course-info strong {
+    display: block;
+    max-width: 190px;
+    font-size: 12px;
+}
+
+.course-discount {
+    color: #13865b;
+    font-weight: 700;
+}
+
+.action-btn {
+    border: 1px solid #dce3ed;
+    background: white;
+    color: #344054;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.action-btn:hover {
+    background: #f1f5fb;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 650px) {
+    .admin-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand {
+        margin: 0 0 15px;
+    }
+
+    .sidebar-label {
+        margin-bottom: 8px;
+    }
+
+    .sidebar-link {
+        display: inline-block;
+        margin-right: 5px;
+        padding: 9px;
+    }
+
+    .main-content {
+        padding: 18px 13px;
+    }
+
+    .topbar {
+        gap: 12px;
+    }
+
+    .admin-profile {
+        font-size: 11px;
+    }
+
+    .stats-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .content-card {
+        padding: 16px;
+    }
+
+    .discount-preview {
+        gap: 15px;
+    }
+}

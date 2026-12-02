@@ -110,13 +110,14 @@ app.use("/api/v1", registerRoutes);
 app.use("/api/v1", authRoutes);
 app.use("/api/v1", changePasswordRoute);
 app.use("/", enquiryRoutes);
-app.use("/api/courses", coursesRoutes);
 app.use("/api/v1", usersData);
 app.use("/api/v1", adminUsersRoutes);
+app.use("/api/courses", coursesRoutes);
 
 app.get("/admin/users", allowRoles("admin"), (req, res) => {
     res.sendFile(path.join(__dirname, "views", "adminUsers.html"));
 });
+
 app.get("/admin/dashboard", allowRoles("admin"), (req, res) => {
   res.sendFile(path.join(__dirname, "views", "admin.html"));
 });
@@ -133,8 +134,8 @@ app.get(["/", "/index.html"], (req, res) => {
   res.sendFile(path.join(__dirname, "views", "index.html"));
 });
 
-app.get(["/courses", "/courses.html"], (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "courses.html"));
+app.get("/admin/courses", allowRoles("admin"), (req, res) => {
+  res.sendFile(path.join(__dirname, "views", "adminCourses.html"));
 });
 
 app.get(["/about", "/about.html"], (req, res) => {
@@ -166,7 +167,6 @@ app.use((req, res) => {
 });
 
 module.exports = app;
-
 if (require.main === module) {
   app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);

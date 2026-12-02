@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
         showMessage("Loading users...");
 
         try {
-
             const response = await fetch(
                 `/api/v1/users?search=${encodeURIComponent(search)}`,
                 {
@@ -43,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             totalUsers.textContent = data.count;
-
             resultText.textContent = search
                 ? `Found ${data.count} matching users`
                 : `Showing ${data.count} registered users`;
@@ -53,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (error) {
 
             if (error.name === "AbortError") return;
-
             console.error("Error fetching users:", error);
             totalUsers.textContent = "0";
             resultText.textContent = "Unable to load users";
@@ -66,7 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderUsers(users) {
 
         tableBody.replaceChildren();
-
         if (!users || users.length === 0) {
             showMessage("No users found.");
             return;
@@ -150,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     clearSearch.addEventListener("click", () => {
-
         searchInput.value = "";
         clearSearch.classList.remove("show");
 

@@ -1,5 +1,5 @@
 const User = require("../models/userModel");
-const Course = require("../models/courses");
+const Course = require("../models/coursesModel");
 
 async function getUsersData(req,res,next){
     const total_users = await User.countDocuments({

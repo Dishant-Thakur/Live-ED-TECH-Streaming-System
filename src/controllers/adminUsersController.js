@@ -1,7 +1,5 @@
 const User = require("../models/userModel");
 const getUsers = async (req, res) => {
-    console.log("Admin users controller executed");
-
     try {
         const search = (req.query.search || "").trim();
         const safeSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -22,7 +20,6 @@ const getUsers = async (req, res) => {
 
     } catch (error) {
         console.error("Admin users controller error:", error);
-
         return res.status(500).json({
             success: false,
             message: "Unable to fetch users"
