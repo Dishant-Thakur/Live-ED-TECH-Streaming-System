@@ -1,240 +1,235 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>EduNest | Course Management</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/CSS/adminCourses.css">
-</head>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/CSS/adminCourses.css" />
+  </head>
 
-<body>
-
-<div class="admin-layout">
-
-    <aside class="sidebar">
+  <body>
+    <div class="admin-layout">
+      <aside class="sidebar">
         <div class="brand">Edu<span>Nest</span></div>
-
         <p class="sidebar-label">ADMIN MENU</p>
 
         <a href="/admin/dashboard" class="sidebar-link">
-            <i class="bi bi-grid"></i> Dashboard
+          <i class="bi bi-grid"></i> Dashboard
         </a>
 
         <a href="/admin/users" class="sidebar-link">
-            <i class="bi bi-people"></i> Users
+          <i class="bi bi-people"></i> Users
         </a>
 
         <a href="/admin/courses" class="sidebar-link active">
-            <i class="bi bi-book"></i> Courses
+          <i class="bi bi-book"></i> Courses
         </a>
-    </aside>
+      </aside>
 
-    <main class="main-content">
-
+      <main class="main-content">
         <header class="topbar">
-            <div>
-                <h4>Course Management</h4>
-                <p>Manage and publish your courses</p>
-            </div>
+          <div>
+            <h4>Course Management</h4>
+            <p>Manage and publish your courses</p>
+          </div>
 
-            <div class="admin-profile">
-                <span class="admin-avatar">A</span>
-                <span>Administrator</span>
-            </div>
+          <div class="admin-profile">
+            <span class="admin-avatar">A</span>
+            <span>Administrator</span>
+          </div>
         </header>
 
         <section class="page-heading">
-            <div>
-                <h2>Courses</h2>
-                <p>Create, manage and publish courses on EduNest.</p>
-            </div>
+          <div>
+            <h2>Courses</h2>
+            <p>Create, manage and publish courses on EduNest.</p>
+          </div>
         </section>
 
         <div id="messageBox" class="alert d-none" role="alert"></div>
 
         <section class="stats-row">
-            <div class="stat-card">
-                <span>Total Courses</span>
-                <h3 id="totalCourses">0</h3>
-            </div>
+          <div class="stat-card">
+            <span>Total Courses</span>
+            <h3 id="totalCourses">0</h3>
+          </div>
 
-            <div class="stat-card">
-                <span>Published Courses</span>
-                <h3 id="publishedCourses">0</h3>
-            </div>
+          <div class="stat-card">
+            <span>Published Courses</span>
+            <h3 id="publishedCourses">0</h3>
+          </div>
 
-            <div class="stat-card">
-                <span>Unpublished Courses</span>
-                <h3 id="unpublishedCourses">0</h3>
-            </div>
+          <div class="stat-card">
+            <span>Unpublished Courses</span>
+            <h3 id="unpublishedCourses">0</h3>
+          </div>
         </section>
 
         <section class="content-card">
+          <div class="section-heading">
+            <div>
+              <h5>Create New Course</h5>
+              <p>Add course information and pricing.</p>
+            </div>
+          </div>
 
-            <div class="section-heading">
-                <div>
-                    <h5>Create New Course</h5>
-                    <p>Add course information and pricing.</p>
-                </div>
+          <form id="courseForm">
+            <div class="mb-3">
+              <label for="title" class="form-label">Course Title *</label>
+              <input
+                type="text"
+                class="form-control"
+                id="title"
+                maxlength="150"
+                placeholder="Enter course title"
+                required
+              />
             </div>
 
-            <form id="courseForm">
+            <div class="mb-3">
+              <label for="description" class="form-label">Description *</label>
+              <textarea
+                class="form-control"
+                id="description"
+                rows="4"
+                maxlength="3000"
+                placeholder="Enter course details"
+                required
+              ></textarea>
+            </div>
 
-                <div class="mb-3">
-                    <label for="title" class="form-label">Course Title *</label>
-                    <input
-                        type="text"
-                        class="form-control"
-                        id="title"
-                        maxlength="150"
-                        placeholder="Enter course title"
-                        required
-                    >
-                </div>
+            <div class="mb-4">
+              <label for="thumbnail" class="form-label"
+                >Thumbnail Image URL *</label
+              >
 
-                <div class="mb-3">
-                    <label for="description" class="form-label">Description *</label>
-                    <textarea
-                        class="form-control"
-                        id="description"
-                        rows="4"
-                        maxlength="3000"
-                        placeholder="Enter course details"
-                        required
-                    ></textarea>
-                </div>
+              <input
+                type="text"
+                id="thumbnail"
+                name="thumbnail"
+                class="form-control"
+                placeholder="/IMAGES/Frontend.png"
+                required
+              />
+              <div class="thumbnail-preview mt-3 d-none" id="previewContainer">
+                <img id="thumbnailPreview" alt="Course thumbnail preview" />
+              </div>
+            </div>
 
-                <div class="mb-4">
-                    <label for="thumbnail" class="form-label">Thumbnail Image URL *</label>
-                    <input
-                        type="url"
-                        class="form-control"
-                        id="thumbnail"
-                        placeholder="https://example.com/course-image.jpg"
-                        required
-                    >
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="originalPrice" class="form-label">
+                  Original Price (₹) *
+                </label>
 
-                    <div class="thumbnail-preview mt-3 d-none" id="previewContainer">
-                        <img id="thumbnailPreview" alt="Course thumbnail preview">
-                    </div>
-                </div>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="originalPrice"
+                  min="1"
+                  step="0.01"
+                  placeholder="1999"
+                  required
+                />
+              </div>
 
-                <div class="row g-3">
+              <div class="col-md-6">
+                <label for="price" class="form-label">
+                  Selling Price (₹) *
+                </label>
 
-                    <div class="col-md-6">
-                        <label for="originalPrice" class="form-label">
-                            Original Price (₹) *
-                        </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="price"
+                  min="0"
+                  step="0.01"
+                  placeholder="799"
+                  required
+                />
+              </div>
+            </div>
 
-                        <input
-                            type="number"
-                            class="form-control"
-                            id="originalPrice"
-                            min="1"
-                            step="0.01"
-                            placeholder="1999"
-                            required
-                        >
-                    </div>
+            <div class="discount-preview mt-4">
+              <div>
+                <span>Discount Percentage</span>
+                <h3 id="discountPercentage">0% OFF</h3>
+              </div>
 
-                    <div class="col-md-6">
-                        <label for="price" class="form-label">
-                            Selling Price (₹) *
-                        </label>
+              <div class="price-preview">
+                <span>Selling Price</span>
+                <h4 id="sellingPricePreview">₹0</h4>
+              </div>
+            </div>
 
-                        <input
-                            type="number"
-                            class="form-control"
-                            id="price"
-                            min="0"
-                            step="0.01"
-                            placeholder="799"
-                            required
-                        >
-                    </div>
+            <div class="publish-info mt-4">
+              <div>
+                <strong>Publish Course</strong>
+                <p>New courses are published automatically.</p>
+              </div>
 
-                </div>
+              <span class="published-badge">Published</span>
+            </div>
 
-                <div class="discount-preview mt-4">
-                    <div>
-                        <span>Discount Percentage</span>
-                        <h3 id="discountPercentage">0% OFF</h3>
-                    </div>
+            <div class="form-actions">
+              <button type="reset" class="btn btn-light" id="resetForm">
+                Reset
+              </button>
 
-                    <div class="price-preview">
-                        <span>Selling Price</span>
-                        <h4 id="sellingPricePreview">₹0</h4>
-                    </div>
-                </div>
-
-                <div class="publish-info mt-4">
-                    <div>
-                        <strong>Publish Course</strong>
-                        <p>New courses are published automatically.</p>
-                    </div>
-
-                    <span class="published-badge">Published</span>
-                </div>
-
-                <div class="form-actions">
-                    <button type="reset" class="btn btn-light" id="resetForm">
-                        Reset
-                    </button>
-
-                    <button type="submit" class="btn btn-primary" id="createCourseBtn">
-                        <i class="bi bi-plus-lg"></i> Create Course
-                    </button>
-                </div>
-
-            </form>
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="createCourseBtn"
+              >
+                <i class="bi bi-plus-lg"></i> Create Course
+              </button>
+            </div>
+          </form>
         </section>
 
         <section class="content-card courses-list-section">
-
-            <div class="section-heading">
-                <div>
-                    <h5>All Courses</h5>
-                    <p>Manage courses available on EduNest.</p>
-                </div>
-
-                <button class="btn btn-outline-primary btn-sm" id="refreshCourses">
-                    <i class="bi bi-arrow-clockwise"></i> Refresh
-                </button>
+          <div class="section-heading">
+            <div>
+              <h5>All Courses</h5>
+              <p>Manage courses available on EduNest.</p>
             </div>
 
-            <div class="table-responsive">
-                <table class="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>Course</th>
-                            <th>Selling Price</th>
-                            <th>Original Price</th>
-                            <th>Discount</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+            <button class="btn btn-outline-primary btn-sm" id="refreshCourses">
+              <i class="bi bi-arrow-clockwise"></i> Refresh
+            </button>
+          </div>
 
-                    <tbody id="coursesTableBody">
-                        <tr>
-                            <td colspan="6" class="text-center py-4">
-                                Loading courses...
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+          <div class="table-responsive">
+            <table class="table align-middle">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th>Selling Price</th>
+                  <th>Original Price</th>
+                  <th>Discount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
 
+              <tbody id="coursesTableBody">
+                <tr>
+                  <td colspan="6" class="text-center py-4">
+                    Loading courses...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
+      </main>
+    </div>
 
-    </main>
-
-</div>
-
-<script src="/JS/adminCourses.js"></script>
-
-</body>
+    <script src="/JS/adminCourses.js"></script>
+  </body>
 </html>

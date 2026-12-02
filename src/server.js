@@ -10,7 +10,6 @@ const { RedisStore } = require("connect-redis");
 const redisClient = require("./utils/redis");
 const { allowRoles } = require("./middlewares/authMiddleware");
 const registerRoutes = require("./routes/registerRoute.js");
-
 const authRoutes = require("./routes/authRoute.js");
 const enquiryRoutes = require("./routes/enquiryRoute.js");
 const changePasswordRoute = require("./routes/forgotPasswordRoute.js");
@@ -76,7 +75,7 @@ app.set("trust proxy", 1);
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.json());
-app.use(express.urlencoded({extended: true,limit: "15kb"}));
+app.use(express.urlencoded({extended: true}));
 
 app.use(async (req, res, next) => {
   try {
@@ -106,13 +105,13 @@ app.use(
     },
   }),
 );
+app.use("/api/courses", coursesRoutes);
 app.use("/api/v1", registerRoutes);
 app.use("/api/v1", authRoutes);
 app.use("/api/v1", changePasswordRoute);
 app.use("/", enquiryRoutes);
 app.use("/api/v1", usersData);
 app.use("/api/v1", adminUsersRoutes);
-app.use("/api/courses", coursesRoutes);
 
 app.get("/admin/users", allowRoles("admin"), (req, res) => {
     res.sendFile(path.join(__dirname, "views", "adminUsers.html"));
