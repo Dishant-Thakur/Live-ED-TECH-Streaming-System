@@ -281,7 +281,6 @@ function renderCourses(courses) {
 
 
         const statusCell = document.createElement("td");
-
         const statusBadge = document.createElement("span");
 
         if (course.isPublished) {
@@ -296,7 +295,6 @@ function renderCourses(courses) {
         const actionCell = document.createElement("td");
 
         const actionButton = document.createElement("button");
-
         actionButton.type = "button";
 
         if (course.isPublished) {

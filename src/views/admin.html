@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,127 +12,200 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/CSS/admin.css">
 </head>
+
 <body>
-<div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand-wrap">
-      <div class="brand-mark"><i class="bi bi-mortarboard-fill"></i></div>
-      <div class="brand-name">Edunest</div>
-      <button class="sidebar-close d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
-    </div>
-
-    <nav class="side-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="/admin/dashboard"><i class="bi bi-house-door-fill"></i><span>Dashboard</span></a>
-      <a class="nav-link" href="/admin/users"><i class="bi bi-people"></i><span>Users</span></a>
-      <a class="nav-link" href="/admin/courses"><i class="bi bi-book"></i><span>Create courses</span><i class="bi bi-chevron-right nav-chevron"></i></a>
-      <a class="nav-link" href="live-classes.html"><i class="bi bi-camera-video"></i><span>Live Classes</span></a>
-      <a class="nav-link" href="enrollments.html"><i class="bi bi-file-earmark-text"></i><span>Enrollments</span></a>
-      <a class="nav-link" href="payments.html"><i class="bi bi-wallet2"></i><span>Payments</span></a>
-      <a class="nav-link" href="faculty.html"><i class="bi bi-person-workspace"></i><span>Faculty</span></a>
-      <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <a class="website-link" href="/" target="_blank" rel="noopener"><i class="bi bi-globe2"></i><span>Visit Website</span><i class="bi bi-box-arrow-up-right ms-auto"></i></a>
-      <button class="nav-link logout-link" id="logoutBtn"><i class="bi bi-box-arrow-left"></i><span>Log out</span></button>
-    </div>
-  </aside>
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-
-  <main class="main-area">
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation"><i class="bi bi-list"></i></button>
-        <label class="global-search"><i class="bi bi-search"></i><input id="globalSearch" type="search" placeholder="Search users, courses, enrollments..." aria-label="Search users, courses and enrollments"></label>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-wrap">
+        <div class="brand-mark"><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="brand-name">Edunest</div>
+        <button class="sidebar-close d-lg-none" id="sidebarClose" aria-label="Close menu"><i
+            class="bi bi-x-lg"></i></button>
       </div>
-      <div class="topbar-actions">
-        <div class="dropdown">
-          <button class="profile-trigger" data-bs-toggle="dropdown" aria-expanded="false">
-            <span class="avatar">A</span><span class="profile-copy"><strong>Admin</strong><small>Super Admin</small></span><i class="bi bi-chevron-down profile-chevron"></i>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end profile-menu">
-            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> My profile</a></li>
-            <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear"></i> Account settings</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><button class="dropdown-item text-danger" id="profileLogout"><i class="bi bi-box-arrow-right"></i> Log out</button></li>
-          </ul>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="/admin/dashboard"><i
+            class="bi bi-house-door-fill"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="/admin/users"><i class="bi bi-people"></i><span>Users</span></a>
+        <a class="nav-link" href="/admin/courses"><i class="bi bi-book"></i><span>Create courses</span><i
+            class="bi bi-chevron-right nav-chevron"></i></a>
+        <a class="nav-link" href="live-classes.html"><i class="bi bi-camera-video"></i><span>Live Classes</span></a>
+        <a class="nav-link" href="enrollments.html"><i class="bi bi-file-earmark-text"></i><span>Enrollments</span></a>
+        <a class="nav-link" href="payments.html"><i class="bi bi-wallet2"></i><span>Payments</span></a>
+        <a class="nav-link" href="faculty.html"><i class="bi bi-person-workspace"></i><span>Faculty</span></a>
+        <a class="nav-link" href="settings.html"><i class="bi bi-gear"></i><span>Settings</span></a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a class="website-link" href="/" target="_blank" rel="noopener"><i class="bi bi-globe2"></i><span>Visit
+            Website</span><i class="bi bi-box-arrow-up-right ms-auto"></i></a>
+        <button class="nav-link logout-link" id="logoutBtn"><i class="bi bi-box-arrow-left"></i><span>Log
+            out</span></button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation"><i
+              class="bi bi-list"></i></button>
+          <label class="global-search"><i class="bi bi-search"></i><input id="globalSearch" type="search"
+              placeholder="Search users, courses, enrollments..."
+              aria-label="Search users, courses and enrollments"></label>
         </div>
+        <div class="topbar-actions">
+          <div class="dropdown">
+            <button class="profile-trigger" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="avatar">A</span><span class="profile-copy"><strong>Admin</strong><small>Super
+                  Admin</small></span><i class="bi bi-chevron-down profile-chevron"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end profile-menu">
+              <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> My profile</a></li>
+              <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear"></i> Account settings</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><button class="dropdown-item text-danger" id="profileLogout"><i class="bi bi-box-arrow-right"></i> Log
+                  out</button></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-row">
+          <div>
+            <h1>Welcome Back, Admin</h1>
+            <p>Manage your platform, monitor activity and grow Edunest.</p>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <a class="stat-card" href="/admin/users">
+            <span class="stat-icon icon-blue"><i class="bi bi-people-fill"></i></span>
+            <div class="stat-content">
+              <p>Total Users</p>
+              <h2 id="total_users"></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span
+                class="stat-link">View all users <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="stat-card" href="/admin/courses">
+            <span class="stat-icon icon-purple"><i class="bi bi-mortarboard-fill"></i></span>
+            <div class="stat-content">
+              <p>Total Courses</p>
+              <h2 id="total_courses"></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span
+                class="stat-link">View all courses <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="stat-card" href="enrollments.html">
+            <span class="stat-icon icon-green"><i class="bi bi-cart-fill"></i></span>
+            <div class="stat-content">
+              <p>Total Enrollments</p>
+              <h2></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span class="stat-link">View
+                enrollments <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+          <a class="stat-card" href="payments.html">
+            <span class="stat-icon icon-orange"><i class="bi bi-currency-rupee"></i></span>
+            <div class="stat-content">
+              <p>Total Revenue</p>
+              <h2></h2><span class="trend"><i class="bi bi-arrow-up-right"></i></span><span class="stat-link">View
+                payments <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </section>
+
+        <section class="tables-grid">
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <h3>Recent Enrollments</h3><a href="enrollments.html">View All</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table dashboard-table align-middle mb-0 searchable-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td><span class="table-person"><span class="person-avatar avatar-a">AS</span>Aarav Sharma</span>
+                    </td>
+                    <td>Full Stack Web Development</td>
+                    <td>₹4,999</td>
+                    <td>Oct 31, 2026</td>
+                    <td><span class="status-pill paid">Paid</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-search d-none">No matching records found.</div>
+          </article>
+
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <h3>Recent Users</h3><a href="/admin/users">View All</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table dashboard-table align-middle mb-0 searchable-table">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                  </tr>
+                </thead>
+                <tbody id="tableHead">
+                </tbody>
+              </table>
+            </div>
+            <div class="empty-search d-none">No matching records found.</div>
+          </article>
+
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <h3>Recent Courses</h3><a href="/admin/courses">View All</a>
+            </div>
+            <div class="table-responsive" id="courseTableContainer">
+              <table class="table dashboard-table align-middle mb-0 searchable-table">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Course</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="courseTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-search d-none">No matching records found.</div>
+          </article>
+        </section>
+        <footer class="footer-line"><span>© 2026 Edunest. All rights reserved.</span><span>Admin Console <i
+              class="bi bi-circle-fill"></i> System operational</span></footer>
       </div>
-    </header>
+    </main>
+  </div>
 
-    <div class="content-wrap">
-      <section class="welcome-row">
-        <div><h1>Welcome Back, Admin</h1><p>Manage your platform, monitor activity and grow Edunest.</p></div>
-      </section>
-
-      <section class="stats-grid">
-        <a class="stat-card" href="/admin/users">
-          <span class="stat-icon icon-blue"><i class="bi bi-people-fill"></i></span>
-          <div class="stat-content"><p>Total Users</p><h2 id="total_users"></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span class="stat-link">View all users <i class="bi bi-arrow-right"></i></span></div>
-        </a>
-        <a class="stat-card" href="#">
-          <span class="stat-icon icon-purple"><i class="bi bi-mortarboard-fill"></i></span>
-          <div class="stat-content"><p>Total Courses</p><h2 id="total_courses"></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span class="stat-link">View all courses <i class="bi bi-arrow-right"></i></span></div>
-        </a>
-        <a class="stat-card" href="enrollments.html">
-          <span class="stat-icon icon-green"><i class="bi bi-cart-fill"></i></span>
-          <div class="stat-content"><p>Total Enrollments</p><h2></h2><span class="trend"><i class="bi bi-arrow-up-right"></i> </span><span class="stat-link">View enrollments <i class="bi bi-arrow-right"></i></span></div>
-        </a>
-        <a class="stat-card" href="payments.html">
-          <span class="stat-icon icon-orange"><i class="bi bi-currency-rupee"></i></span>
-          <div class="stat-content"><p>Total Revenue</p><h2></h2><span class="trend"><i class="bi bi-arrow-up-right"></i></span><span class="stat-link">View payments <i class="bi bi-arrow-right"></i></span></div>
-        </a>
-      </section>
-
-      <section class="tables-grid">
-        <article class="panel table-panel">
-          <div class="panel-heading"><h3>Recent Enrollments</h3><a href="enrollments.html">View All</a></div>
-          <div class="table-responsive">
-            <table class="table dashboard-table align-middle mb-0 searchable-table">
-              <thead><tr><th>#</th><th>Student</th><th>Course</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td><span class="table-person"><span class="person-avatar avatar-a">AS</span>Aarav Sharma</span></td><td>Full Stack Web Development</td><td>₹4,999</td><td>Oct 31, 2026</td><td><span class="status-pill paid">Paid</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="empty-search d-none">No matching records found.</div>
-        </article>
-
-        <article class="panel table-panel">
-          <div class="panel-heading"><h3>Recent Users</h3><a href="/admin/users">View All</a></div>
-          <div class="table-responsive">
-            <table class="table dashboard-table align-middle mb-0 searchable-table">
-              <thead><tr><th>S.No</th><th>Name</th><th>Email</th><th>Role</th></tr></thead>
-              <tbody id="tableHead">
-              </tbody>
-            </table>
-          </div>
-          <div class="empty-search d-none">No matching records found.</div>
-        </article>
-
-        <article class="panel table-panel">
-          <div class="panel-heading"><h3>Recent Courses</h3><a href="courses.html">View All</a></div>
-          <div class="table-responsive">
-            <table class="table dashboard-table align-middle mb-0 searchable-table">
-              <thead><tr><th>#</th><th>Course</th><th>Instructor</th><th>Category</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td><span class="course-cell"><span class="course-thumb thumb-blue"><i class="bi bi-code-slash"></i></span>Full Stack Web Development</span></td><td>Rahul Mehta</td><td>Web Development</td><td><span class="status-pill published">Published</span></td></tr>
-                <tr><td>2</td><td><span class="course-cell"><span class="course-thumb thumb-purple"><i class="bi bi-bar-chart-line"></i></span>Data Science with Python</span></td><td>Dr. Anjali Verma</td><td>Data Science</td><td><span class="status-pill published">Published</span></td></tr>
-                <tr><td>3</td><td><span class="course-cell"><span class="course-thumb thumb-cyan"><i class="bi bi-cpu"></i></span>Machine Learning A-Z</span></td><td>Prof. S. Iyer</td><td>AI & ML</td><td><span class="status-pill published">Published</span></td></tr>
-                <tr><td>4</td><td><span class="course-cell"><span class="course-thumb thumb-green"><i class="bi bi-shield-lock"></i></span>Cyber Security Basics</span></td><td>Karan Malhotra</td><td>Cyber Security</td><td><span class="status-pill draft">Draft</span></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="empty-search d-none">No matching records found.</div>
-        </article>
-      </section>
-      <footer class="footer-line"><span>© 2026 Edunest. All rights reserved.</span><span>Admin Console <i class="bi bi-circle-fill"></i> System operational</span></footer>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="dashboardToast" class="toast border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage"></div><button type="button" class="btn-close me-2 m-auto"
+          data-bs-dismiss="toast"></button>
+      </div>
     </div>
-  </main>
-</div>
-
-<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="dashboardToast" class="toast border-0" role="alert"><div class="d-flex"><div class="toast-body" id="toastMessage"></div><button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/JS/admin.js"></script>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/JS/admin.js"></script>
 </body>
+
 </html>
