@@ -95,7 +95,6 @@ function showSessionExpired(message) {
         }
     );
 }
-
 catchSessionData();
 
 const coursesSlider = document.getElementById("coursesSlider");
@@ -175,11 +174,8 @@ function renderPublishedCourses(courses) {
 
     if (!courses.length) {
         const column = document.createElement("div");
-
         column.className = "col-12 text-center py-4";
-
         const message = document.createElement("p");
-
         message.textContent = "No courses available currently.";
 
         column.appendChild(message);
@@ -192,15 +188,12 @@ function renderPublishedCourses(courses) {
 
         const courseColumn = document.createElement("div");
         courseColumn.className = "col-12 col-sm-6 col-xl-3";
-
         const card = document.createElement("div");
-
         card.className = "course-card";
         const imageContainer = document.createElement("div");
         imageContainer.className = "course-image";
 
         const image = document.createElement("img");
-
         image.src = course.thumbnail;
         image.alt = course.title;
         image.loading = "lazy";
@@ -214,7 +207,6 @@ function renderPublishedCourses(courses) {
         body.className = "course-body";
 
         const category = document.createElement("span");
-
         category.className = "course-category";
         category.textContent = course.category || "Web Development";
         const title = document.createElement("h5");
@@ -250,9 +242,7 @@ function renderPublishedCourses(courses) {
             priceContainer.appendChild(oldPrice);
 
             const discount = document.createElement("span");
-
             discount.className = "discount-badge";
-
             discount.textContent =
                 `${course.discountPercentage}% OFF`;
 
@@ -268,7 +258,6 @@ function renderPublishedCourses(courses) {
             `/course/${encodeURIComponent(course._id)}`;
 
         detailsLink.className = "course-details";
-
         detailsLink.textContent = "View Details ";
 
 
@@ -301,10 +290,26 @@ function renderPublishedCourses(courses) {
         });
     }
 }
-
-
-// ==========================================
-// INITIAL LOAD
-// ==========================================
-
 fetchPublishedCourses();
+
+const logoutButton = document.getElementById("logoutButton");
+logoutButton.addEventListener('click', async()=>{
+    const isConfirm = window.confirm("Are you sure want to logout?")
+    if(!isConfirm) return;
+    try{
+        const response = await fetch("/api/v1/auth/logout",{
+            method:"POST",
+            credentials:"include",
+        })
+        const data = await response.json();
+        if(!response.ok || !data.success){
+            throw new Error("Logout user failed");
+        }
+            window.location.replace("/index.html");
+
+    } catch(error){
+        alert(error.message);
+        console.error('Logout failed try again later');
+    }
+})
+

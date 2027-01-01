@@ -16,7 +16,7 @@ const changePasswordRoute = require("./routes/forgotPasswordRoute.js");
 const coursesRoutes = require("./routes/coursesRoutes.js");
 const usersData = require('./routes/users.routes.js');
 const adminUsersRoutes = require('./routes/adminUsers.route.js');
-
+const deleteSession = require('./routes/deleteSession.js');
 const app = express();
 const PORT = process.env.PORT || 3000;
 connectDB();
@@ -76,7 +76,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.json());
 app.use(express.urlencoded({extended: true}));
 
-app.use(async (req, res, next) => {
+app.use(async(req, res, next) => {
   try {
     await ensureRedisConnected();
     next();
@@ -104,6 +104,7 @@ app.use(
     },
   }),
 );
+app.use("/api/v1",deleteSession);
 app.use("/api/courses", coursesRoutes);
 app.use("/api/v1", registerRoutes);
 app.use("/api/v1", authRoutes);
@@ -166,7 +167,7 @@ app.use((req, res) => {
 
 module.exports = app;
 if (require.main === module) {
-  app.listen(PORT, () => {
+  app.listen(PORT, ()=>{
     console.log(`Server running on http://localhost:${PORT}`);
   });
 }

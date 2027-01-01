@@ -6,9 +6,9 @@ async function getUsersData(req,res,next){
         role:"user",
 });
 
- const users_information = await User.find().select("name phone role");
+    const users_information = await User.find().select("name phone role");
     const total_courses = await Course.countDocuments();
-    const courseDetails = await Course.find().select("title  description price isPublished");
+    const courseDetails = await Course.find().select("title description price isPublished");
 
      return res.status(200).json({
             success:true,

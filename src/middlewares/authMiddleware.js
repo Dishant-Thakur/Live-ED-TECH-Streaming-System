@@ -23,7 +23,6 @@ const allowRoles = (...roles) => {
                 message: "You are not authorized to access this resource."
             });
         }
-
         next();
     };
 };

@@ -50,8 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
       toast?.show();
     }
   };
-  document.getElementById("logoutBtn")?.addEventListener("click", logout);
-  document.getElementById("profileLogout")?.addEventListener("click", logout);
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
@@ -78,7 +76,7 @@ async function getUsersData() {
     }
 
     const data = await response.json();
-
+    
     if (!data.success) {
       throw new Error(data.message || "Unable to fetch dashboard data.");
     }
@@ -136,7 +134,7 @@ async function getUsersData() {
                     </td>
                     <td>${course.price}</td>
                     <td>
-                        <span class="status-pill ${course.isPublished ? "published" : "unpublished"}">
+                        <span class="role-pill student">${course.isPublished}
                         </span>
                     </td>
                 </tr>
@@ -147,3 +145,33 @@ async function getUsersData() {
   }
 }
 getUsersData();
+
+const logoutBtn = document.getElementById("logoutBtn");
+const profileLogout = document.getElementById("profileLogout");
+
+logoutBtn?.addEventListener("click", adminLogout);
+profileLogout?.addEventListener("click", adminLogout);
+
+async function adminLogout() {
+    const confirmed = window.confirm("Are you sure you want to logout?");
+
+    if (!confirmed) return;
+
+    try {
+        const response = await fetch("/api/v1/auth/adminLogout", {
+            method: "POST",
+            credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success)
+          throw new Error(data.message || "Admin logout failed.");
+        
+        window.location.replace("/index.html");
+
+    } catch (error) {
+        console.error("Admin logout error:", error);
+        alert("Logout failed. Please try again.");
+    }
+}
