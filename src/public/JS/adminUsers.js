@@ -133,12 +133,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     searchInput.addEventListener("input", () => {
-
         const search = searchInput.value.trim();
         clearSearch.classList.toggle("show", search.length > 0);
 
         clearTimeout(searchTimer);
-
         searchTimer = setTimeout(() => {
             getUsers(search);
         }, 350);

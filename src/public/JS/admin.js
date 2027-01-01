@@ -108,7 +108,6 @@ async function getUsersData() {
     });
 
     courseTableBody.replaceChildren();
-    
     if (!data.course_details || data.course_details.length === 0) {
       courseTableBody.innerHTML = `
                 <tr>
@@ -154,7 +153,6 @@ profileLogout?.addEventListener("click", adminLogout);
 
 async function adminLogout() {
     const confirmed = window.confirm("Are you sure you want to logout?");
-
     if (!confirmed) return;
 
     try {

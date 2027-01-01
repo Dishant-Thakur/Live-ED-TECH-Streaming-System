@@ -140,14 +140,12 @@ async function fetchPublishedCourses() {
         console.error("coursesRow element not found.");
         return;
     }
-
     try {
         const response = await fetch("/api/courses/published", {
             method: "GET"
         });
 
         const result = await response.json();
-
         if (!response.ok || !result.success) {
             throw new Error(
                 result.message || "Failed to fetch courses."
@@ -155,12 +153,10 @@ async function fetchPublishedCourses() {
         }
 
         const courses = result.courses || [];
-
         renderPublishedCourses(courses);
 
     } catch (error) {
         console.error("Course fetching error:", error);
-
         coursesRow.innerHTML = `
             <div class="col-12 text-center py-4">
                 <p>Unable to load courses. Please try again later.</p>

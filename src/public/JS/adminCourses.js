@@ -112,7 +112,6 @@ async function createCourse(courseData) {
         thumbnailPreview.removeAttribute("src");
 
         updatePricePreview();
-
         await loadAllCourses();
 
     } catch (error) {

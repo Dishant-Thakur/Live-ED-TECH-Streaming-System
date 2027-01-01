@@ -137,12 +137,8 @@ app.get("/admin/courses", allowRoles("admin"), (req, res) => {
   res.sendFile(path.join(__dirname, "views", "adminCourses.html"));
 });
 
-app.get(["/about", "/about.html"], (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "about.html"));
-});
-
-app.get(["/contact", "/contact.html"], (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "contact.html"));
+app.get(["/courses", "/courses.html"], (req, res) => {
+  res.sendFile(path.join(__dirname, "views", "courses.html"));
 });
 
 app.get(["/signin", "/signin.html"], (req, res) => {
