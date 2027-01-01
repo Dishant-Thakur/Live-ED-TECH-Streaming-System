@@ -1,0 +1,417 @@
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f7fd;
+    font-family: "Inter", sans-serif;
+    padding: 20px;
+}
+
+/* ========================================
+   MAIN CARD
+======================================== */
+
+.otp-container {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    padding: 28px 30px;
+    border-radius: 12px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 8px 30px rgba(11, 25, 61, 0.09);
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.logo-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.logo-section img {
+    width: 170px;
+    height: 75px;
+    object-fit: contain;
+}
+
+/* ========================================
+   HEADINGS
+======================================== */
+
+h2 {
+    color: #0b193d;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #56627a;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   FORM LABELS
+======================================== */
+
+.form-label {
+    color: #18233d;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+/* ========================================
+   INPUTS
+======================================== */
+
+.form-control,
+.form-select,
+.input-group-text {
+    height: 43px;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    border-color: #dce2ea;
+}
+
+.form-control,
+.form-select {
+    color: #0b193d;
+    border-radius: 6px;
+}
+
+.input-group-text {
+    background: #f8faff;
+    color: #56627a;
+    border-radius: 6px 0 0 6px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2875e8;
+    box-shadow: 0 0 0 3px rgba(40, 117, 232, 0.10);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: #a0aabd;
+    font-size: 12px;
+}
+
+/* ========================================
+   INLINE INPUT VALIDATION
+======================================== */
+
+.input-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-top: 5px;
+}
+
+.input-error:empty {
+    display: none;
+}
+
+.input-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.08) !important;
+}
+
+.input-invalid:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.12) !important;
+}
+
+/* ========================================
+   PASSWORD
+======================================== */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .form-control {
+    padding-right: 42px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #56627a;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.password-toggle:hover {
+    color: #2875e8;
+}
+
+/* ========================================
+   PRIMARY BUTTON
+======================================== */
+
+.primary-btn {
+    width: 100%;
+    height: 41px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(90deg, #1855df 0%, #0876f9 100%);
+    transition: 0.2s ease;
+}
+
+.primary-btn:hover {
+    opacity: 0.94;
+    transform: translateY(-1px);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+.primary-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ========================================
+   BOTTOM TEXT
+======================================== */
+
+.bottom-text {
+    text-align: center;
+    color: #56627a;
+    font-size: 12px;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.bottom-text a {
+    color: #2875e8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   OTP SECTION
+======================================== */
+
+.otp-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: #edf4ff;
+    color: #2875e8;
+    font-size: 23px;
+}
+
+/* ========================================
+   OTP INPUT BOXES
+======================================== */
+
+.otp-inputs {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 24px 0 15px;
+}
+
+.otp-input {
+    width: 43px;
+    height: 48px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 600;
+    color: #0b193d;
+    background: #ffffff;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.otp-input:focus {
+    border-color: #2875e8;
+    box-shadow: 0 0 0 3px rgba(40, 117, 232, 0.10);
+}
+
+.otp-input:not(:placeholder-shown) {
+    border-color: #b9cbe9;
+}
+
+/* ========================================
+   OTP STATUS MESSAGE
+======================================== */
+
+.otp-message {
+    min-height: 18px;
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #dc3545;
+    line-height: 1.5;
+}
+
+#otpMessage {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ========================================
+   RESEND OTP
+======================================== */
+
+.resend-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 19px;
+    font-size: 12px;
+    color: #56627a;
+}
+
+#resendOtp {
+    border: none;
+    background: transparent;
+    color: #2875e8;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#resendOtp:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+#resendOtp:disabled {
+    color: #8994a8;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   CHANGE NUMBER
+======================================== */
+
+.change-number {
+    display: block;
+    margin: 17px auto 0;
+    border: none;
+    background: transparent;
+    color: #2875e8;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.change-number:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .otp-container {
+        padding: 25px 19px;
+    }
+
+    .logo-section img {
+        width: 155px;
+        height: 68px;
+    }
+
+    .otp-inputs {
+        gap: 7px;
+    }
+
+    .otp-input {
+        width: 39px;
+        height: 45px;
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .input-error {
+        font-size: 11px;
+    }
+
+    #otpMessage {
+        font-size: 11px;
+    }
+}
+
+/* Inline validation - preserve existing layout */
+
+.input-error {
+    display: block;
+    color: #dc3545;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 4px;
+}
+
+.input-error:empty {
+    display: none;
+}
+
+/* Invalid input */
+
+.form-control.input-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.08) !important;
+}
+
+/* OTP message */
+
+#otpMessage {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}

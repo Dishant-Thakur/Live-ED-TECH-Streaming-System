@@ -28,11 +28,7 @@ const authController = async (req, res) => {
             });
         }
 
-        const passwordMatch = await bcrypt.compare(
-            password,
-            account.password
-        );
-
+        const passwordMatch = await bcrypt.compare(password,account.password);
         if (!passwordMatch) {
             return res.status(400).json({
                 status: false,
@@ -42,21 +38,25 @@ const authController = async (req, res) => {
 
         req.session.regenerate((error) => {
             if (error) {
+                console.error("Session regenerate error:", error);
+
                 return res.status(500).json({
                     status: false,
                     message: "Unable to create session."
                 });
             }
-            
+
             req.session.user = {
-                id: account._id,
+                id: account._id.toString(),
                 name: account.name,
                 email: account.email,
-                role: role
+                role: account.role
             };
 
             req.session.save((error) => {
                 if (error) {
+                    console.error("Session save error:", error);
+
                     return res.status(500).json({
                         status: false,
                         message: "Unable to save session."
@@ -66,13 +66,13 @@ const authController = async (req, res) => {
                 return res.status(200).json({
                     status: true,
                     message: "Login successful.",
-                    role: role
+                    role: account.role
                 });
             });
         });
 
     } catch (error) {
-        console.error("Login error:", error);
+        console.error("Normal login error:", error);
 
         return res.status(500).json({
             status: false,
@@ -80,5 +80,4 @@ const authController = async (req, res) => {
         });
     }
 };
-
 module.exports = authController;

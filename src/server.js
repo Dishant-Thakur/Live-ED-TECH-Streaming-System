@@ -7,7 +7,8 @@ const session = require("express-session");
 const helmet = require("helmet");
 
 const { RedisStore } = require("connect-redis");
-const redisClient = require("./utils/redis");
+const {redisClient} = require("./utils/redis");
+
 const { allowRoles } = require("./middlewares/authMiddleware");
 const registerRoutes = require("./routes/registerRoute.js");
 const authRoutes = require("./routes/authRoute.js");

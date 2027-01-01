@@ -29,4 +29,4 @@ redisClient.on("end", () => {
     console.log("Redis connection closed");
 });
 
-module.exports = redisClient;
+module.exports = {redisClient};
